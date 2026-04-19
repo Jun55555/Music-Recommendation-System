@@ -1,0 +1,547 @@
+/* css/style.css */
+
+/* Reset & base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212;
+    color: #fff;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    font-size: 26px;
+    color: #e9eef6;
+}
+
+/* Admin/header shared styles for pages using <header> tag */
+header{
+    background:#333;
+    color:#fff;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header a{
+    color:#fff;
+    text-decoration:none;
+    font-size:14px;
+}
+
+/* Profile dropdown wrapper to position absolute dropdown */
+.profile-wrapper{ position: relative; }
+
+/* Home button used across pages */
+.home-button{
+    display:inline-block;
+    padding:8px 12px;
+    background:#007bff;
+    color:#fff;
+    text-decoration:none;
+    border-radius:4px;
+    margin:8px 0;
+}
+
+.home-button:hover{ background:#0069d9; }
+
+#profileMenu {
+    cursor: pointer;
+    padding: 8px 12px;
+    background: #1e1e1e;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+#profileMenu:hover {
+    background: #333;
+}
+
+#profileDropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    background: #1e1e1e;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 5px;
+    min-width: 150px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+#profileDropdown a {
+    display: block;
+    padding: 10px;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+#profileDropdown a:hover {
+    background: #333;
+}
+
+/* Links */
+a {
+    color: #e9eef6;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Song card */
+.song {
+    background: #1e1e1e;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.song:hover {
+    background: #2a2a2a;
+    transform: translateY(-2px);
+}
+
+.cover {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.song-info {
+    flex: 1;
+}
+
+.song-title {
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 5px;
+    color: #ffcc00;
+}
+
+.song-meta {
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+audio {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Buttons */
+button.like {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+    color: #ffcc00;
+    transition: transform 0.2s;
+}
+
+button.like:hover {
+    transform: scale(1.2);
+}
+
+button.like.liked {
+    color: #00ff48;
+}
+
+label {
+    display: block;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+select {
+    padding: 4px 6px;
+    border-radius: 4px;
+    border: none;
+    background: #2a2a2a;
+    color: #fff;
+    margin-left: 5px;
+}
+
+.playlist-form {
+    margin-top: 5px;
+    display: none;
+}
+
+.playlist-form input[type="text"] {
+    padding: 5px 8px;
+    border-radius: 4px;
+    border: none;
+    margin-right: 5px;
+}
+
+.playlist-form button {
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: none;
+    background: #ffcc00;
+    color: #000;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.playlist-form button:hover {
+    background: #e6b800;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .song {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cover {
+        width: 100%;
+        height: auto;
+    }
+}
+/* Audio player with rectangular progress bar */
+audio {
+    width: 100%;
+    height: 24px; /* slightly taller for better visibility */
+    background: #2a2a2a;
+    border-radius: 0; /* remove round edges */
+    overflow: hidden;
+}
+
+/* Chrome, Edge, Safari */
+audio::-webkit-media-controls-timeline,
+audio::-webkit-media-controls-panel {
+    border-radius: 0 !important;
+}
+
+/* Firefox */
+audio::-moz-range-track {
+    border-radius: 0 !important;
+    background: #444;
+}
+
+audio::-moz-range-progress {
+    border-radius: 0 !important;
+    background: #ffcc00;
+}
+
+/* Optional: Make play button rectangular */
+audio::-webkit-media-controls-play-button,
+audio::-webkit-media-controls-start-playback-button {
+    border-radius: 0 !important;
+}
+.custom-audio-player {
+    width: 100%;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 0; /* rectangular edges */
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.custom-audio-player .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.custom-audio-player .play-btn {
+    background: #ffcc00;
+    border: none;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 0; /* sharp edges */
+}
+
+.custom-audio-player .progress-container {
+    flex: 1;
+    height: 8px;
+    background: #444;
+    cursor: pointer;
+    border-radius: 0; /* sharp edges */
+    overflow: hidden;
+    position: relative;
+}
+
+.custom-audio-player .progress {
+    width: 0;
+    height: 100%;
+    background: #ffcc00;
+    border-radius: 0; /* sharp edges */
+}
+
+.custom-audio-player .time {
+    font-size: 12px;
+    color: #ccc;
+}
+
+.custom-audio-player audio {
+    display: none; /* hide default controls completely */
+}
+.custom-audio-player {
+    background: #1e1e1e;
+    padding: 15px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 600px;
+    margin: 20px auto;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.song-details {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.song-details .cover {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.song-details .info .title {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.song-details .info .artist {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.controls .play-btn {
+    font-size: 20px;
+    background: none;
+    border: none;
+    color: #ffcc00;
+    cursor: pointer;
+}
+
+.controls .progress-container {
+    flex: 1;
+    height: 6px;
+    background: #444;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+}
+
+.controls .progress {
+    height: 100%;
+    background: #ffcc00;
+    width: 0%;
+    border-radius: 0; /* flat edges */
+}
+
+.controls .time {
+    font-size: 12px;
+    width: 40px;
+    text-align: center;
+}
+
+.controls .volume-slider {
+    width: 100px;
+    cursor: pointer;
+}
+.player-container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 5px;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.song-details {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.song-details .cover {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.song-details .info .song-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.song-details .info .song-meta {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.audio-controls button#playBtn {
+    font-size: 20px;
+    background: none;
+    border: none;
+    color: #ffcc00;
+    cursor: pointer;
+}
+
+.progress-container {
+    flex: 1;
+    height: 6px;
+    background: #444;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress-container .progress {
+    width: 0%;
+    height: 100%;
+    background: #ffcc00;
+    border-radius: 0; /* flat edges */
+}
+
+#audio {
+    display: none; /* hide default audio player */
+}
+
+#time {
+    width: 40px;
+    font-size: 12px;
+    text-align: center;
+}
+
+#volume {
+    width: 100px;
+}
+#likeBtn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #ffcc00;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+#likeBtn.liked {
+    color: rgb(0, 255, 68);
+}
+
+#playlistSelect {
+    padding: 5px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 3px;
+}
+
+#newPlaylistForm {
+    margin-top: 10px;
+}
+#newPlaylistForm input {
+    padding: 5px;
+    border-radius: 3px;
+    border: none;
+    margin-right: 5px;
+}
+#newPlaylistForm button {
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: none;
+    background: #ffcc00;
+    cursor: pointer;
+}
+/* === YouTube style like / dislike === */
+
+.yt-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.yt-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 18px;
+    color: #aaa;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.yt-btn span {
+    font-size: 13px;
+}
+
+.yt-btn:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* 👍 LIKE */
+.like-btn.liked {
+    color: #00ff15; /* YouTube blue */
+}
+
+/* 👎 DISLIKE */
+.dislike-btn.disliked {
+    color: #fff;
+    background: rgba(255,255,255,0.12);
+}
+
+/* click animation */
+.yt-btn:active {
+    transform: scale(0.95);
+}
+
+
+.yt-btn like-btn{
+    color: #00ff48;
+}
